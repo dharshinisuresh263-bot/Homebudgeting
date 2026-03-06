@@ -2,10 +2,10 @@
   "name": "budget-shopping-companion",
   "version": "1.0.0",
   "description": "A budget-aware shopping comparison website",
-  "main": "server.js",
+  "main": "server-live.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node server-live.js",
+    "dev": "node server-live.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.98.0",
