@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shopping Assistant - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-small">🛒</div>
+            <h2>Smart Shop</h2>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="shopping">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Shopping List</span>
+            </li>
+            <li class="nav-item" data-section="predictions">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-text">AI Predictions</span>
+            </li>
+            <li class="nav-item" data-section="inventory">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Inventory</span>
+            </li>
+            <li class="nav-item" data-section="budget">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Budget Plan</span>
+            </li>
+            <li class="nav-item" data-section="festivals">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Festival Planning</span>
+            </li>
+            <li class="nav-item" data-section="offers">
+                <span class="nav-icon">🏷️</span>
+                <span class="nav-text">Card Offers</span>
+            </li>
+            <li class="nav-item" data-section="history">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text">Purchase History</span>
+            </li>
+            <li class="nav-item" data-section="profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-logout" onclick="logout()">
+                <span>🚪</span> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="reminders-badge" onclick="showReminders()">
+                    <span>🔔</span>
+                    <span class="badge" id="reminderCount">0</span>
+                </div>
+                <div class="user-info">
+                    <span id="userName">User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card budget-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Monthly Budget</h3>
+                        <p class="stat-value">₹<span id="statBudget">0</span></p>
+                        <div class="progress-bar">
+                            <div class="progress" id="budgetProgress"></div>
+                        </div>
+                        <p class="stat-detail"><span id="statSpent">0</span>% spent</p>
+                    </div>
+                </div>
+                <div class="stat-card remaining-card">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-info">
+                        <h3>Remaining</h3>
+                        <p class="stat-value">₹<span id="statRemaining">0</span></p>
+                        <p class="stat-detail"><span id="daysRemaining">0</span> days left</p>
+                    </div>
+                </div>
+                <div class="stat-card inventory-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Inventory</h3>
+                        <p class="stat-value"><span id="statInventory">0</span> items</p>
+                        <p class="stat-detail warning" id="expiryWarning">0 expiring soon</p>
+                    </div>
+                </div>
+                <div class="stat-card purchases-card">
+                    <div class="stat-icon">🛍️</div>
+                    <div class="stat-info">
+                        <h3>This Month</h3>
+                        <p class="stat-value"><span id="statPurchases">0</span> orders</p>
+                        <p class="stat-detail">Total: ₹<span id="lifetimeSpent">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reminders Panel -->
+            <div class="dashboard-panel reminders-panel">
+                <h3>🔔 Active Reminders</h3>
+                <div id="remindersList" class="reminders-list">
+                    <p class="empty-state">No reminders</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-panel quick-actions">
+                <h3>⚡ Quick Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="switchSection('shopping')">
+                        <span>🛒</span> New Shopping List
+                    </button>
+                    <button class="action-btn" onclick="switchSection('inventory')">
+                        <span>📦</span> Update Inventory
+                    </button>
+                    <button class="action-btn" onclick="switchSection('predictions')">
+                        <span>🤖</span> View Predictions
+                    </button>
+                    <button class="action-btn" onclick="switchSection('festivals')">
+                        <span>🎉</span> Festival Planning
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shopping List Section -->
+        <section id="shoppingSection" class="content-section">
+            <div class="shopping-container">
+                <div class="shopping-input-panel">
+                    <h3>🛒 Create Shopping List</h3>
+                    <form onsubmit="searchProducts(event)">
+                        <div class="input-group">
+                            <label>Budget for this trip (₹)</label>
+                            <input type="number" id="tripBudget" placeholder="e.g., 2000" min="1" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Shopping List Items</label>
+                            <p class="hint-text">Enter items separated by comma or new line</p>
+                            <textarea id="shoppingItems" rows="6" placeholder="milk
+eggs
+bread
+rice
+dal
+oil
+tea"></textarea>
+                        </div>
+                        <div class="quick-add-section">
+                            <p>Quick Add:</p>
+                            <div class="quick-add-buttons">
+                                <button type="button" class="quick-btn" onclick="quickAdd('milk, eggs, butter, paneer, curd')">🥛 Dairy</button>
+                                <button type="button" class="quick-btn" onclick="quickAdd('rice, atta, dal, sugar, oil, salt')">🌾 Staples</button>
+                                <button type="button" class="quick-btn" onclick="quickAdd('detergent, dishwash, soap')">🧹 Cleaning</button>
+                                <button type="button" class="quick-btn" onclick="quickAdd('shampoo, soap, toothpaste')">🧴 Personal</button>
+                                <button type="button" class="quick-btn" onclick="quickAdd('tea, coffee, biscuits')">☕ Beverages</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            🔍 Search & Compare Prices
+                        </button>
+                    </form>
+                </div>
+
+                <div id="searchResults" class="search-results hidden">
+                    <div id="budgetSummary" class="budget-summary"></div>
+                    <div id="cardOffersPanel" class="card-offers-panel hidden"></div>
+                    <div id="storeRecommendation" class="store-recommendation"></div>
+                    <div id="platformComparison" class="platform-comparison"></div>
+                    <div id="productResults" class="product-results"></div>
+                    <div class="purchase-actions">
+                        <button class="btn btn-success" onclick="confirmPurchase()">
+                            ✅ Confirm Purchase & Add to Inventory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Predictions Section -->
+        <section id="predictionsSection" class="content-section">
+            <div class="predictions-container">
+                <div class="prediction-header">
+                    <h3>🤖 AI-Powered Shopping Predictions</h3>
+                    <p>Based on your purchase history and usage patterns</p>
+                </div>
+                <div id="predictedNeeds" class="predicted-needs">
+                    <p class="empty-state">No predictions yet. Make some purchases to enable AI predictions!</p>
+                </div>
+                <div class="prediction-actions">
+                    <button class="btn btn-primary" onclick="addPredictedToCart()">
+                        🛒 Add All Predicted Items to Cart
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventorySection" class="content-section">
+            <div class="inventory-container">
+                <div class="inventory-header">
+                    <h3>📦 Home Inventory</h3>
+                    <button class="btn btn-primary" onclick="showAddInventoryModal()">
+                        ➕ Add Item
+                    </button>
+                </div>
+                
+                <div class="inventory-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="expiring-soon">⚠️ Expiring Soon</button>
+                    <button class="filter-btn" data-filter="low-stock">📉 Low Stock</button>
+                    <button class="filter-btn" data-filter="expired">❌ Expired</button>
+                </div>
+
+                <div id="inventoryList" class="inventory-list">
+                    <p class="empty-state">No items in inventory</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Planning Section -->
+        <section id="budgetSection" class="content-section">
+            <div class="budget-container">
+                <div class="budget-overview">
+                    <h3>💰 Budget Planning</h3>
+                    <div class="budget-chart">
+                        <div class="chart-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle" id="budgetCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            </svg>
+                            <div class="chart-text">
+                                <span id="budgetPercentage">0%</span>
+                                <small>spent</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="budget-details">
+                        <div class="budget-row">
+                            <span>Monthly Budget</span>
+                            <span class="amount">₹<span id="monthlyBudgetAmount">0</span></span>
+                        </div>
+                        <div class="budget-row">
+                            <span>Spent This Month</span>
+                            <span class="amount spent">₹<span id="spentAmount">0</span></span>
+                        </div>
+                        <div class="budget-row">
+                            <span>Remaining</span>
+                            <span class="amount remaining">₹<span id="remainingAmount">0</span></span>
+                        </div>
+                        <div class="budget-row">
+                            <span>Daily Budget</span>
+                            <span class="amount">₹<span id="dailyBudgetAmount">0</span>/day</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="festivalAlert" class="festival-alert hidden"></div>
+
+                <div class="category-spending">
+                    <h4>📊 Category-wise Spending</h4>
+                    <div id="categoryChart" class="category-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Festival Planning Section -->
+        <section id="festivalsSection" class="content-section">
+            <div class="festivals-container">
+                <h3>🎉 Upcoming Festival Planning</h3>
+                <div id="festivalsList" class="festivals-list">
+                    <p class="empty-state">Loading festivals...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Offers Section -->
+        <section id="offersSection" class="content-section">
+            <div class="offers-container">
+                <h3>🏷️ Bank Card Offers</h3>
+                <div class="card-selection">
+                    <p>Select your cards to see applicable offers:</p>
+                    <div class="card-checkboxes">
+                        <label class="card-checkbox">
+                            <input type="checkbox" value="hdfc" onchange="updateUserCards()">
+                            <span>HDFC Bank</span>
+                        </label>
+                        <label class="card-checkbox">
+                            <input type="checkbox" value="icici" onchange="updateUserCards()">
+                            <span>ICICI Bank</span>
+                        </label>
+                        <label class="card-checkbox">
+                            <input type="checkbox" value="sbi" onchange="updateUserCards()">
+                            <span>SBI Card</span>
+                        </label>
+                        <label class="card-checkbox">
+                            <input type="checkbox" value="axis" onchange="updateUserCards()">
+                            <span>Axis Bank</span>
+                        </label>
+                        <label class="card-checkbox">
+                            <input type="checkbox" value="kotak" onchange="updateUserCards()">
+                            <span>Kotak Mahindra</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="availableOffers" class="available-offers">
+                    <p class="empty-state">Select your cards to view offers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Purchase History Section -->
+        <section id="historySection" class="content-section">
+            <div class="history-container">
+                <h3>📜 Purchase History</h3>
+                <div id="purchaseHistory" class="purchase-history">
+                    <p class="empty-state">No purchase history yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profileSection" class="content-section">
+            <div class="profile-container">
+                <h3>👤 Profile Settings</h3>
+                <form onsubmit="updateProfile(event)" class="profile-form">
+                    <div class="input-group">
+                        <label>Monthly Budget (₹)</label>
+                        <input type="number" id="profileBudget" min="1000" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Family Size</label>
+                        <input type="number" id="profileFamily" min="1" max="20" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Save Changes
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Inventory Modal -->
+    <div id="inventoryModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>➕ Add to Inventory</h3>
+                <button class="modal-close" onclick="closeModal('inventoryModal')">&times;</button>
+            </div>
+            <form onsubmit="addToInventory(event)">
+                <div class="input-group">
+                    <label>Item Name</label>
+                    <input type="text" id="invItemName" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Quantity</label>
+                        <input type="number" id="invQuantity" min="1" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Unit</label>
+                        <select id="invUnit">
+                            <option value="pcs">Pieces</option>
+                            <option value="kg">Kg</option>
+                            <option value="g">Grams</option>
+                            <option value="L">Liters</option>
+                            <option value="ml">ml</option>
+                            <option value="packs">Packs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Expiry Date</label>
+                    <input type="date" id="invExpiry" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    ➕ Add Item
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reminders Modal -->
+    <div id="remindersModal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>🔔 All Reminders</h3>
+                <button class="modal-close" onclick="closeModal('remindersModal')">&times;</button>
+            </div>
+            <div id="allRemindersList" class="all-reminders-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+        let currentUser = null;
+        let userCards = [];
+        let currentSearchResults = null;
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            setupNavigation();
+        });
+
+        // Helper function for authenticated API calls
+        async function apiCall(url, options = {}) {
+            const token = localStorage.getItem('token');
+            const defaultOptions = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            };
+            
+            const mergedOptions = {
+                ...defaultOptions,
+                ...options,
+                headers: { ...defaultOptions.headers, ...options.headers }
+            };
+            
+            const response = await fetch(url, mergedOptions);
+            
+            if (response.status === 401 || response.status === 403) {
+                // Token invalid or expired - redirect to login
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                alert('Session expired. Please login again.');
+                window.location.href = 'index.html';
+                throw new Error('Session expired');
+            }
+            
+            return response;
+        }
+
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (!token || !user) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Verify token is still valid
+            try {
+                const response = await fetch(`${API_URL}/api/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                    return;
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+            }
+            
+            currentUser = JSON.parse(user);
+            document.getElementById('userName').textContent = `👋 ${currentUser.username}`;
+            
+            loadDashboardData();
+            loadReminders();
+        }
+
+        // ==================== NAVIGATION ====================
+        function setupNavigation() {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const section = item.dataset.section;
+                    switchSection(section);
+                });
+            });
+        }
+
+        function switchSection(sectionName) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.section === sectionName);
+            });
+            
+            // Update sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${sectionName}Section`).classList.add('active');
+            
+            // Update title
+            const titles = {
+                dashboard: 'Dashboard',
+                shopping: 'Shopping List',
+                predictions: 'AI Predictions',
+                inventory: 'Inventory Management',
+                budget: 'Budget Planning',
+                festivals: 'Festival Planning',
+                offers: 'Card Offers',
+                history: 'Purchase History',
+                profile: 'Profile Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[sectionName] || 'Dashboard';
+            
+            // Load section data
+            loadSectionData(sectionName);
+        }
+
+        function loadSectionData(section) {
+            switch(section) {
+                case 'dashboard': loadDashboardData(); break;
+                case 'predictions': loadPredictions(); break;
+                case 'inventory': loadInventory(); break;
+                case 'budget': loadBudgetPlan(); break;
+                case 'festivals': loadFestivals(); break;
+                case 'history': loadPurchaseHistory(); break;
+                case 'profile': loadProfile(); break;
+            }
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('collapsed');
+        }
+
+        // ==================== DASHBOARD ====================
+        async function loadDashboardData() {
+            try {
+                const response = await fetch(`${API_URL}/api/dashboard-stats`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                document.getElementById('statBudget').textContent = data.budget.monthly.toLocaleString();
+                document.getElementById('statRemaining').textContent = data.budget.remaining.toLocaleString();
+                document.getElementById('statSpent').textContent = data.budget.percentage;
+                document.getElementById('budgetProgress').style.width = `${Math.min(data.budget.percentage, 100)}%`;
+                document.getElementById('statInventory').textContent = data.inventory.totalItems;
+                document.getElementById('expiryWarning').textContent = `${data.inventory.expiringCount} expiring soon`;
+                document.getElementById('statPurchases').textContent = data.purchases.thisMonthCount;
+                document.getElementById('lifetimeSpent').textContent = data.purchases.lifetimeSpent.toLocaleString();
+                
+                const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+                const daysRemaining = daysInMonth - new Date().getDate();
+                document.getElementById('daysRemaining').textContent = daysRemaining;
+                
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+            }
+        }
+
+        // ==================== REMINDERS ====================
+        async function loadReminders() {
+            try {
+                const response = await fetch(`${API_URL}/api/reminders`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                document.getElementById('reminderCount').textContent = data.reminders.length;
+                
+                const remindersList = document.getElementById('remindersList');
+                if (data.reminders.length === 0) {
+                    remindersList.innerHTML = '<p class="empty-state">No reminders - All good! ✅</p>';
+                    return;
+                }
+                
+                remindersList.innerHTML = data.reminders.slice(0, 5).map(r => `
+                    <div class="reminder-item ${r.priority}">
+                        <span class="reminder-icon">${getTypeIcon(r.type)}</span>
+                        <div class="reminder-content">
+                            <p class="reminder-message">${r.message}</p>
+                            <span class="reminder-priority ${r.priority}">${r.priority}</span>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Failed to load reminders:', error);
+            }
+        }
+
+        function getTypeIcon(type) {
+            const icons = {
+                'expiry': '⏰',
+                'expired': '❌',
+                'low-stock': '📉',
+                'restock': '🔄'
+            };
+            return icons[type] || '🔔';
+        }
+
+        function showReminders() {
+            loadAllReminders();
+            document.getElementById('remindersModal').classList.remove('hidden');
+        }
+
+        async function loadAllReminders() {
+            try {
+                const response = await fetch(`${API_URL}/api/reminders`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                const list = document.getElementById('allRemindersList');
+                if (data.reminders.length === 0) {
+                    list.innerHTML = '<p class="empty-state">No reminders - All good! ✅</p>';
+                    return;
+                }
+                
+                list.innerHTML = data.reminders.map(r => `
+                    <div class="reminder-item ${r.priority}">
+                        <span class="reminder-icon">${getTypeIcon(r.type)}</span>
+                        <div class="reminder-content">
+                            <p class="reminder-message">${r.message}</p>
+                            <span class="reminder-type">${r.type}</span>
+                            <span class="reminder-priority ${r.priority}">${r.priority}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Failed to load reminders:', error);
+            }
+        }
+
+        // ==================== SHOPPING ====================
+        function quickAdd(items) {
+            const textarea = document.getElementById('shoppingItems');
+            const current = textarea.value.trim();
+            textarea.value = current ? `${current}\n${items}` : items;
+        }
+
+        async function searchProducts(e) {
+            e.preventDefault();
+            const budget = parseFloat(document.getElementById('tripBudget').value);
+            const products = document.getElementById('shoppingItems').value;
+            
+            if (!products.trim()) {
+                alert('Please enter some items to search');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/search`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ products, budget })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Search failed');
+                }
+                
+                const data = await response.json();
+                currentSearchResults = { ...data, budget };
+                displaySearchResults(data, budget);
+                
+                // Load card offers
+                if (userCards.length > 0) {
+                    loadCardOffers(data.summary.totalMinCost);
+                }
+                
+            } catch (error) {
+                console.error('Search failed:', error);
+                alert('Failed to search products: ' + error.message);
+            }
+        }
+
+        function displaySearchResults(data, budget) {
+            document.getElementById('searchResults').classList.remove('hidden');
+            
+            // Budget Summary - no price calculation since we're using live search
+            document.getElementById('budgetSummary').innerHTML = `
+                <div class="summary-card within-budget">
+                    <div class="summary-icon">🔍</div>
+                    <div class="summary-details">
+                        <p><strong>Your Budget:</strong> ₹${budget.toLocaleString()}</p>
+                        <p><strong>Items Found:</strong> ${Object.keys(data.results).length}</p>
+                    </div>
+                    <div class="summary-message">
+                        <span class="success">Click on any platform to see real-time prices!</span>
+                    </div>
+                </div>
+            `;
+            
+            // Platform Grid - Show all platforms
+            let platformHTML = `
+                <h4>🛒 Shop From These Platforms</h4>
+                <p class="hint-text">Click to open platform and see live prices</p>
+                <div class="platform-grid live-search-grid">
+            `;
+            
+            const platforms = data.platforms || {
+                amazon: { name: 'Amazon India', logo: '🛒', color: '#FF9900' },
+                flipkart: { name: 'Flipkart', logo: '🛍️', color: '#2874F0' },
+                bigbasket: { name: 'BigBasket', logo: '🧺', color: '#84C225' },
+                jiomart: { name: 'JioMart', logo: '🏪', color: '#0078AD' },
+                dmart: { name: 'DMart', logo: '📦', color: '#E31837' },
+                blinkit: { name: 'Blinkit', logo: '⚡', color: '#F8CB46' },
+                zepto: { name: 'Zepto', logo: '🚀', color: '#8B5CF6' },
+                swiggy: { name: 'Swiggy Instamart', logo: '🍊', color: '#FC8019' }
+            };
+            
+            for (const [key, platform] of Object.entries(platforms)) {
+                const firstProduct = Object.keys(data.results)[0];
+                const searchUrl = data.results[firstProduct]?.searchLinks?.[key]?.searchUrl || 
+                    `https://www.${key}.${key === 'amazon' ? 'in' : 'com'}/search?q=${encodeURIComponent(firstProduct)}`;
+                
+                platformHTML += `
+                    <a href="${searchUrl}" target="_blank" class="platform-card live-platform" style="border-color: ${platform.color || '#667eea'}">
+                        <span class="platform-logo">${platform.logo}</span>
+                        <h5>${platform.name}</h5>
+                        <span class="delivery-badge">${platform.deliveryDays === 0 ? '10-20 min' : platform.deliveryDays + ' day delivery'}</span>
+                        <span class="click-hint">Click to search →</span>
+                    </a>
+                `;
+            }
+            platformHTML += '</div>';
+            document.getElementById('platformComparison').innerHTML = platformHTML;
+            
+            // Product Results - Show each item with platform links
+            let productsHTML = '<h4>📋 Search Items on Each Platform</h4>';
+            for (const [productName, productData] of Object.entries(data.results)) {
+                productsHTML += `
+                    <div class="product-category live-product">
+                        <div class="category-header">
+                            <h5>${productData.categoryInfo?.icon || '📦'} ${capitalize(productName)}</h5>
+                            <span class="category-badge">${productData.categoryInfo?.name || 'General'}</span>
+                        </div>
+                        <div class="platform-links">
+                            ${Object.entries(productData.searchLinks || {}).map(([platform, info]) => `
+                                <a href="${info.searchUrl}" target="_blank" class="platform-link" title="${info.name}">
+                                    <span class="link-logo">${info.logo}</span>
+                                    <span class="link-name">${info.name}</span>
+                                    <span class="link-delivery">${info.deliveryDays === 0 ? '⚡Fast' : info.deliveryDays + 'd'}</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('productResults').innerHTML = productsHTML;
+            
+            // Hide store recommendation (not applicable for live search)
+            document.getElementById('storeRecommendation').innerHTML = `
+                <div class="recommendation-card live-search-info">
+                    <div class="rec-header">
+                        <span class="rec-icon">💡</span>
+                        <h4>Live Price Search</h4>
+                    </div>
+                    <p>Prices are fetched in real-time when you click on a platform.</p>
+                    <p>Compare prices across multiple stores to find the best deal!</p>
+                </div>
+            `;
+        }
+
+        function createProductCard(product) {
+            const platformInfo = getPlatformInfo(product.platform);
+            return `
+                <div class="product-card">
+                    <div class="product-header">
+                        <span class="store-badge">${platformInfo.logo} ${platformInfo.name}</span>
+                        <span class="product-price">₹${product.price}</span>
+                    </div>
+                    <p class="product-name">${product.name}</p>
+                    <div class="product-meta">
+                        <span class="rating">⭐ ${product.rating}</span>
+                        <span class="brand">${product.brand || ''}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getPlatformInfo(platform) {
+            const platforms = {
+                amazon: { name: 'Amazon India', logo: '🛒', baseUrl: 'https://www.amazon.in' },
+                flipkart: { name: 'Flipkart', logo: '🛍️', baseUrl: 'https://www.flipkart.com' },
+                bigbasket: { name: 'BigBasket', logo: '🧺', baseUrl: 'https://www.bigbasket.com' },
+                jiomart: { name: 'JioMart', logo: '🏪', baseUrl: 'https://www.jiomart.com' },
+                dmart: { name: 'DMart Ready', logo: '📦', baseUrl: 'https://www.dmart.in' },
+                blinkit: { name: 'Blinkit', logo: '⚡', baseUrl: 'https://www.blinkit.com' }
+            };
+            return platforms[platform] || { name: platform, logo: '🏬', baseUrl: '#' };
+        }
+
+        // ==================== CARD OFFERS ====================
+        async function loadCardOffers(cartTotal) {
+            if (userCards.length === 0) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/api/card-offers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ cartTotal, userCards })
+                });
+                
+                const data = await response.json();
+                
+                if (data.offers.length > 0) {
+                    const panel = document.getElementById('cardOffersPanel');
+                    panel.classList.remove('hidden');
+                    panel.innerHTML = `
+                        <h4>🏷️ Card Offers Available</h4>
+                        <div class="offers-list">
+                            ${data.offers.slice(0, 3).map(offer => `
+                                <div class="offer-card ${offer === data.bestOffer ? 'best-offer' : ''}">
+                                    <span class="offer-badge">${offer.card}</span>
+                                    <p><strong>${offer.platform}</strong></p>
+                                    <p>${offer.discount}% off (up to ₹${offer.maxDiscount})</p>
+                                    <p class="offer-savings">Save ₹${offer.actualDiscount}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Failed to load offers:', error);
+            }
+        }
+
+        function updateUserCards() {
+            userCards = Array.from(document.querySelectorAll('.card-checkbox input:checked')).map(cb => cb.value);
+            loadAvailableOffers();
+        }
+
+        async function loadAvailableOffers() {
+            const container = document.getElementById('availableOffers');
+            
+            if (userCards.length === 0) {
+                container.innerHTML = '<p class="empty-state">Select your cards to view offers</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/card-offers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ cartTotal: 5000, userCards })
+                });
+                
+                const data = await response.json();
+                
+                container.innerHTML = data.offers.map(offer => `
+                    <div class="offer-detail-card">
+                        <div class="offer-header">
+                            <span class="bank-name">${offer.card}</span>
+                            <span class="discount-badge">${offer.discount}% OFF</span>
+                        </div>
+                        <p class="offer-platform">Valid on: ${offer.platform}</p>
+                        <p class="offer-terms">Min. purchase: ₹${offer.minPurchase} | Max discount: ₹${offer.maxDiscount}</p>
+                    </div>
+                `).join('') || '<p class="empty-state">No offers available for selected cards</p>';
+                
+            } catch (error) {
+                console.error('Failed to load offers:', error);
+            }
+        }
+
+        // ==================== PREDICTIONS ====================
+        async function loadPredictions() {
+            try {
+                const response = await fetch(`${API_URL}/api/predictions`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                const container = document.getElementById('predictedNeeds');
+                
+                if (data.predictions.length === 0) {
+                    container.innerHTML = '<p class="empty-state">No predictions yet. Make some purchases to enable AI predictions!</p>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div class="predictions-grid">
+                        ${data.predictions.map(p => `
+                            <div class="prediction-card ${p.urgency}">
+                                <div class="prediction-header">
+                                    <span class="urgency-badge ${p.urgency}">${p.urgency.toUpperCase()}</span>
+                                    <span class="prediction-item">${capitalize(p.item)}</span>
+                                </div>
+                                <div class="prediction-details">
+                                    <p>Usually buy: ${p.avgQuantity} units</p>
+                                    <p>Last purchased: ${p.daysSinceLastPurchase} days ago</p>
+                                    <p>Purchase cycle: ~${p.estimatedPurchaseInterval} days</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Failed to load predictions:', error);
+            }
+        }
+
+        function addPredictedToCart() {
+            // TODO: Add predicted items to shopping list
+            switchSection('shopping');
+        }
+
+        // ==================== INVENTORY ====================
+        async function loadInventory() {
+            try {
+                const response = await fetch(`${API_URL}/api/inventory`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                const container = document.getElementById('inventoryList');
+                
+                if (data.items.length === 0) {
+                    container.innerHTML = '<p class="empty-state">No items in inventory. Add your first item!</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.items.map(item => `
+                    <div class="inventory-item ${item.expiryStatus}">
+                        <div class="item-info">
+                            <h5>${item.item}</h5>
+                            <p>${item.remaining} ${item.unit} remaining</p>
+                        </div>
+                        <div class="item-expiry">
+                            ${item.expiryStatus === 'expired' ? 
+                                '<span class="expired-badge">EXPIRED</span>' :
+                                item.expiryStatus === 'expiring-soon' ?
+                                    `<span class="expiring-badge">Expires in ${item.daysUntilExpiry} days</span>` :
+                                    `<span class="good-badge">${item.daysUntilExpiry} days left</span>`
+                            }
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-icon" onclick="updateInventoryItem(${item.id}, ${item.remaining - 1})">➖</button>
+                            <button class="btn-icon delete" onclick="deleteInventoryItem(${item.id})">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Setup filters
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        filterInventory(btn.dataset.filter);
+                    });
+                });
+                
+            } catch (error) {
+                console.error('Failed to load inventory:', error);
+            }
+        }
+
+        function filterInventory(filter) {
+            const items = document.querySelectorAll('.inventory-item');
+            items.forEach(item => {
+                if (filter === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = item.classList.contains(filter) ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function showAddInventoryModal() {
+            document.getElementById('inventoryModal').classList.remove('hidden');
+        }
+
+        async function addToInventory(e) {
+            e.preventDefault();
+            
+            const item = document.getElementById('invItemName').value;
+            const quantity = parseInt(document.getElementById('invQuantity').value);
+            const unit = document.getElementById('invUnit').value;
+            const expiryDate = document.getElementById('invExpiry').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/api/inventory`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ item, quantity, unit, expiryDate })
+                });
+                
+                if (response.ok) {
+                    closeModal('inventoryModal');
+                    loadInventory();
+                    e.target.reset();
+                }
+            } catch (error) {
+                console.error('Failed to add item:', error);
+            }
+        }
+
+        async function updateInventoryItem(id, remaining) {
+            try {
+                await fetch(`${API_URL}/api/inventory/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ remaining })
+                });
+                loadInventory();
+            } catch (error) {
+                console.error('Failed to update item:', error);
+            }
+        }
+
+        async function deleteInventoryItem(id) {
+            if (!confirm('Remove this item?')) return;
+            
+            try {
+                await fetch(`${API_URL}/api/inventory/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                loadInventory();
+            } catch (error) {
+                console.error('Failed to delete item:', error);
+            }
+        }
+
+        // ==================== BUDGET PLANNING ====================
+        async function loadBudgetPlan() {
+            try {
+                const response = await fetch(`${API_URL}/api/budget-plan`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                // Update circle chart
+                const percentage = data.spendingProgress;
+                const color = percentage > 100 ? '#e94560' : percentage > 80 ? '#ffd93d' : '#00d26a';
+                document.getElementById('budgetCircle').style.strokeDasharray = `${Math.min(percentage, 100)}, 100`;
+                document.getElementById('budgetCircle').style.stroke = color;
+                document.getElementById('budgetPercentage').textContent = `${percentage}%`;
+                
+                // Update amounts
+                document.getElementById('monthlyBudgetAmount').textContent = data.monthlyBudget.toLocaleString();
+                document.getElementById('spentAmount').textContent = data.thisMonthSpent.toLocaleString();
+                document.getElementById('remainingAmount').textContent = data.remainingBudget.toLocaleString();
+                document.getElementById('dailyBudgetAmount').textContent = data.dailyBudget.toLocaleString();
+                
+                // Festival alert
+                if (data.festivalAlert) {
+                    document.getElementById('festivalAlert').classList.remove('hidden');
+                    document.getElementById('festivalAlert').innerHTML = `
+                        <div class="alert-card">
+                            <span class="alert-icon">🎉</span>
+                            <div class="alert-content">
+                                <h4>${data.festivalAlert.festival} Coming Up!</h4>
+                                <p>${data.festivalAlert.message}</p>
+                                <p class="suggestion">Suggested savings: ₹${data.festivalAlert.suggestedSavings}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Category chart
+                const categoryContainer = document.getElementById('categoryChart');
+                const categories = Object.entries(data.categorySpending || {});
+                if (categories.length > 0) {
+                    const total = categories.reduce((sum, [_, val]) => sum + val, 0);
+                    categoryContainer.innerHTML = categories.map(([cat, amount]) => `
+                        <div class="category-bar">
+                            <div class="category-label">
+                                <span>${capitalize(cat)}</span>
+                                <span>₹${amount.toLocaleString()}</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: ${(amount / total) * 100}%"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    categoryContainer.innerHTML = '<p class="empty-state">No spending data yet</p>';
+                }
+                
+            } catch (error) {
+                console.error('Failed to load budget:', error);
+            }
+        }
+
+        // ==================== FESTIVALS ====================
+        async function loadFestivals() {
+            try {
+                const response = await fetch(`${API_URL}/api/festivals`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                const container = document.getElementById('festivalsList');
+                
+                if (data.festivals.length === 0) {
+                    container.innerHTML = '<p class="empty-state">No upcoming festivals in the next 3 months</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.festivals.map(f => `
+                    <div class="festival-card">
+                        <div class="festival-header">
+                            <h4>${f.name}</h4>
+                            <span class="months-badge">${f.monthsUntil === 0 ? 'This Month!' : `In ${f.monthsUntil} month(s)`}</span>
+                        </div>
+                        <p class="festival-desc">${f.description}</p>
+                        <div class="festival-items">
+                            <strong>Essential Items:</strong>
+                            <p>${f.essentialItems.slice(0, 5).join(', ')}...</p>
+                        </div>
+                        <p class="budget-tip">💡 Budget tip: Plan for ${f.suggestedBudgetIncrease} extra spending</p>
+                        <button class="btn btn-secondary btn-sm" onclick="loadFestivalDetails('${f.id}')">
+                            View Details
+                        </button>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Failed to load festivals:', error);
+            }
+        }
+
+        async function loadFestivalDetails(festivalId) {
+            try {
+                const response = await fetch(`${API_URL}/api/festival/${festivalId}`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                alert(`${data.festival.name}\n\nEstimated cost: ₹${data.estimatedCost}\n${data.recommendation}`);
+            } catch (error) {
+                console.error('Failed to load festival details:', error);
+            }
+        }
+
+        // ==================== PURCHASE HISTORY ====================
+        async function loadPurchaseHistory() {
+            try {
+                const response = await fetch(`${API_URL}/api/purchase-history`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                const container = document.getElementById('purchaseHistory');
+                
+                if (data.history.length === 0) {
+                    container.innerHTML = '<p class="empty-state">No purchase history yet</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.history.reverse().map(purchase => `
+                    <div class="purchase-card">
+                        <div class="purchase-header">
+                            <span class="purchase-date">${new Date(purchase.date).toLocaleDateString()}</span>
+                            <span class="purchase-platform">${getPlatformInfo(purchase.platform).name}</span>
+                        </div>
+                        <div class="purchase-items">
+                            ${purchase.items.slice(0, 3).map(i => i.name).join(', ')}
+                            ${purchase.items.length > 3 ? `... +${purchase.items.length - 3} more` : ''}
+                        </div>
+                        <div class="purchase-total">
+                            Total: ₹${purchase.totalAmount.toLocaleString()}
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Failed to load history:', error);
+            }
+        }
+
+        // ==================== PROFILE ====================
+        async function loadProfile() {
+            try {
+                const response = await fetch(`${API_URL}/api/profile`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                document.getElementById('profileBudget').value = data.monthlyBudget;
+                document.getElementById('profileFamily').value = data.familySize;
+                
+                // Check saved cards
+                (data.cards || []).forEach(card => {
+                    const checkbox = document.querySelector(`.card-checkbox input[value="${card}"]`);
+                    if (checkbox) checkbox.checked = true;
+                });
+                userCards = data.cards || [];
+                
+            } catch (error) {
+                console.error('Failed to load profile:', error);
+            }
+        }
+
+        async function updateProfile(e) {
+            e.preventDefault();
+            
+            const monthlyBudget = parseInt(document.getElementById('profileBudget').value);
+            const familySize = parseInt(document.getElementById('profileFamily').value);
+            
+            try {
+                const response = await fetch(`${API_URL}/api/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ monthlyBudget, familySize, cards: userCards })
+                });
+                
+                if (response.ok) {
+                    alert('Profile updated successfully!');
+                    loadDashboardData();
+                }
+            } catch (error) {
+                console.error('Failed to update profile:', error);
+            }
+        }
+
+        // ==================== PURCHASE CONFIRMATION ====================
+        async function confirmPurchase() {
+            if (!currentSearchResults) return;
+            
+            const platform = prompt('Which store did you purchase from? (amazon/flipkart/bigbasket/jiomart/dmart/blinkit)');
+            if (!platform) return;
+            
+            const items = [];
+            for (const [productName, productData] of Object.entries(currentSearchResults.results)) {
+                if (productData.totalFound > 0) {
+                    const product = productData.products.find(p => p.platform === platform) || productData.products[0];
+                    items.push({
+                        name: productName,
+                        price: product.price,
+                        brand: product.brand,
+                        category: product.category,
+                        quantity: 1
+                    });
+                }
+            }
+            
+            const totalAmount = items.reduce((sum, i) => sum + i.price, 0);
+            
+            try {
+                const response = await fetch(`${API_URL}/api/purchase`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ items, totalAmount, platform })
+                });
+                
+                if (response.ok) {
+                    alert('Purchase recorded! Items will be added to predictions.');
+                    
+                    // Ask to add to inventory
+                    if (confirm('Would you like to add these items to your inventory?')) {
+                        for (const item of items) {
+                            const productInfo = productDatabase[item.name.toLowerCase()];
+                            const shelfLife = productInfo?.[0]?.shelfLife || 30;
+                            const expiryDate = new Date();
+                            expiryDate.setDate(expiryDate.getDate() + shelfLife);
+                            
+                            await fetch(`${API_URL}/api/inventory`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${localStorage.getItem('token')}`
+                                },
+                                body: JSON.stringify({
+                                    item: item.name,
+                                    quantity: 1,
+                                    unit: 'pcs',
+                                    expiryDate: expiryDate.toISOString().split('T')[0]
+                                })
+                            });
+                        }
+                        alert('Items added to inventory!');
+                    }
+                    
+                    loadDashboardData();
+                    currentSearchResults = null;
+                    document.getElementById('searchResults').classList.add('hidden');
+                }
+            } catch (error) {
+                console.error('Failed to record purchase:', error);
+            }
+        }
+
+        // ==================== UTILITIES ====================
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

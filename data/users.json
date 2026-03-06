@@ -1,0 +1,125 @@
+{
+  "test@example.com": {
+    "username": "Test",
+    "email": "test@example.com",
+    "password": "$2a$10$Fn43LqTfzn9343EstiORn.hM25itDDpdVaUbyuPPblq54/MLj9QdO",
+    "monthlyBudget": 15000,
+    "familySize": 4,
+    "createdAt": "2026-03-05T07:53:44.972Z",
+    "cards": [
+      "hdfc",
+      "sbi"
+    ],
+    "preferences": {
+      "preferredPlatforms": [
+        "bigbasket",
+        "amazon"
+      ],
+      "preferredBrands": [
+        "Amul",
+        "Tata"
+      ],
+      "dietaryRestrictions": []
+    }
+  },
+  "demo@shop.com": {
+    "username": "Demo User",
+    "email": "demo@shop.com",
+    "password": "$2a$10$C/H46zbCvfGnRQlf76rhdO1s5k72HA/MZHkk9jFTs4nUIybs0Wqn2",
+    "monthlyBudget": 20000,
+    "familySize": 3,
+    "createdAt": "2026-03-05T07:53:45.060Z",
+    "cards": [
+      "icici",
+      "axis"
+    ],
+    "preferences": {
+      "preferredPlatforms": [
+        "flipkart",
+        "jiomart"
+      ],
+      "preferredBrands": [
+        "Fortune",
+        "Aashirvaad"
+      ],
+      "dietaryRestrictions": []
+    }
+  },
+  "admin@gmail.com": {
+    "username": "Admin",
+    "email": "admin@gmail.com",
+    "password": "$2a$10$2wef1W2j7vVNb0ti2/NGBOClVksGPdabD6gr87D1IihmTvSvEhLpq",
+    "monthlyBudget": 25000,
+    "familySize": 5,
+    "createdAt": "2026-03-05T15:35:15.068Z",
+    "cards": [
+      "hdfc",
+      "icici",
+      "sbi"
+    ],
+    "preferences": {
+      "preferredPlatforms": [
+        "bigbasket",
+        "amazon",
+        "jiomart"
+      ],
+      "preferredBrands": [
+        "Amul",
+        "Tata",
+        "Fortune"
+      ],
+      "dietaryRestrictions": []
+    }
+  },
+  "user@smartshop.com": {
+    "username": "Smart Shopper",
+    "email": "user@smartshop.com",
+    "password": "$2a$10$UzfvXb/jA/KmTGOPiGNnK.gv0IWIiR7KJoJvh.1KhIAfngpJviTdi",
+    "monthlyBudget": 12000,
+    "familySize": 2,
+    "createdAt": "2026-03-05T15:35:15.281Z",
+    "cards": [
+      "axis",
+      "kotak"
+    ],
+    "preferences": {
+      "preferredPlatforms": [
+        "blinkit",
+        "dmart"
+      ],
+      "preferredBrands": [
+        "Aashirvaad",
+        "Saffola"
+      ],
+      "dietaryRestrictions": []
+    }
+  },
+  "test@gmail.com": {
+    "username": "Test User",
+    "email": "test@gmail.com",
+    "password": "$2a$10$y.zaV4n3OJnVCqSPDGBveODaiWmW6/5CyPUxN//RCcchfyR7EbnRm",
+    "monthlyBudget": 15000,
+    "familySize": 3,
+    "createdAt": "2026-03-06T05:35:36.547Z",
+    "cards": [],
+    "preferences": {
+      "preferredPlatforms": [],
+      "preferredBrands": [],
+      "dietaryRestrictions": []
+    }
+  },
+  "sampl@test.com": {
+    "username": "sampl",
+    "email": "sampl@test.com",
+    "password": "$2a$10$Z.18IGvLWtWNozcN8kyAKeT8rUifyPMYNSTa5Mw/Try99GDbT4VEW",
+    "monthlyBudget": 10000,
+    "familySize": 2,
+    "createdAt": "2026-03-06T05:36:57.065Z",
+    "cards": [],
+    "preferences": {
+      "preferredPlatforms": [],
+      "preferredBrands": [],
+      "dietaryRestrictions": []
+    }
+  }
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Shopping Companion - Login & Signup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="brand">
+            <div class="logo">🏠</div>
+            <h1>Household Budget Shopping</h1>
+            <p>Compare prices across all stores and stay within your budget</p>
+        </div>
+
+        <div class="auth-container">
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to find amazing deals</p>
+                
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        <span class="input-icon">📧</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <span class="input-icon">🔒</span>
+                    </div>
+                    
+                    <div class="error-message" id="loginError"></div>
+                    
+                    <button type="submit" class="btn btn-primary" id="loginBtn">
+                        <span>Login</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+                
+                <p class="switch-text">
+                    Don't have an account? 
+                    <a href="#" onclick="showSignup()">Sign up here</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-form hidden" id="signupForm">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join us to discover the best deals</p>
+                
+                <form onsubmit="handleSignup(event)">
+                    <div class="input-group">
+                        <label for="signupUsername">Username</label>
+                        <input type="text" id="signupUsername" placeholder="Choose a username" required minlength="3">
+                        <span class="input-icon">👤</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        <span class="input-icon">📧</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" required minlength="6">
+                        <span class="input-icon">🔒</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                        <span class="input-icon">🔐</span>
+                    </div>
+                    
+                    <div class="error-message" id="signupError"></div>
+                    
+                    <button type="submit" class="btn btn-primary" id="signupBtn">
+                        <span>Create Account</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+                
+                <p class="switch-text">
+                    Already have an account? 
+                    <a href="#" onclick="showLogin()">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🔍</span>
+                <h3>Smart Search</h3>
+                <p>Search across multiple platforms</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">💰</span>
+                <h3>Budget Friendly</h3>
+                <p>Find products within your budget</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <h3>Real-time Prices</h3>
+                <p>Compare prices instantly</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '';
+
+        // Check if user is already logged in
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/dashboard';
+            }
+        };
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            clearErrors();
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+            clearErrors();
+        }
+
+        function clearErrors() {
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('signupError').textContent = '';
+        }
+
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+
+        function setLoading(buttonId, loading) {
+            const btn = document.getElementById(buttonId);
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="loader"></span>';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = buttonId === 'loginBtn' 
+                    ? '<span>Login</span><span class="btn-icon">→</span>'
+                    : '<span>Create Account</span><span class="btn-icon">→</span>';
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            clearErrors();
+            setLoading('loginBtn', true);
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/dashboard';
+                } else {
+                    showError('loginError', data.error);
+                }
+            } catch (error) {
+                showError('loginError', 'Network error. Please try again.');
+            } finally {
+                setLoading('loginBtn', false);
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            clearErrors();
+
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showError('signupError', 'Passwords do not match.');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('signupError', 'Password must be at least 6 characters.');
+                return;
+            }
+
+            setLoading('signupBtn', true);
+
+            try {
+                const response = await fetch(`${API_URL}/api/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/dashboard';
+                } else {
+                    showError('signupError', data.error);
+                }
+            } catch (error) {
+                showError('signupError', 'Network error. Please try again.');
+            } finally {
+                setLoading('signupBtn', false);
+            }
+        }
+    </script>
+</body>
+</html>

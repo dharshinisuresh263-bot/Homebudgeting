@@ -1,0 +1,65 @@
+{
+  "history": [
+    {
+      "id": 1,
+      "date": "2026-02-15",
+      "items": [
+        {
+          "name": "milk",
+          "price": 58,
+          "brand": "Amul",
+          "quantity": 2
+        },
+        {
+          "name": "bread",
+          "price": 45,
+          "brand": "Britannia",
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 161,
+      "platform": "bigbasket"
+    },
+    {
+      "id": 2,
+      "date": "2026-02-20",
+      "items": [
+        {
+          "name": "rice",
+          "price": 580,
+          "brand": "India Gate",
+          "quantity": 1
+        },
+        {
+          "name": "oil",
+          "price": 189,
+          "brand": "Fortune",
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 769,
+      "platform": "amazon"
+    },
+    {
+      "id": 3,
+      "date": "2026-03-01",
+      "items": [
+        {
+          "name": "dal",
+          "price": 145,
+          "brand": "Tata",
+          "quantity": 2
+        },
+        {
+          "name": "atta",
+          "price": 320,
+          "brand": "Aashirvaad",
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 610,
+      "platform": "jiomart"
+    }
+  ],
+  "totalSpent": 1540
+}
