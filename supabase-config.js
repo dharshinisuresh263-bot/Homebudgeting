@@ -7,8 +7,8 @@
 // 3. Go to Settings > API to find your URL and anon key
 // =====================================================
 
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';  // e.g., 'https://xxxxx.supabase.co'
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';  // e.g., 'eyJhbG...'
+const SUPABASE_URL = 'https://alhqcezqxmvdbkslenfi.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsaHFjZXpxeG12ZGJrc2xlbmZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwMzA2NDgsImV4cCI6MjA4ODYwNjY0OH0.q6fr5Sp7cy2kC7NaGvNY0W-Qt3I8A0w56uFbXEzkD64';
 
 module.exports = {
     SUPABASE_URL,

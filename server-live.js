@@ -9,8 +9,8 @@ const cheerio = require('cheerio');
 const { createClient } = require('@supabase/supabase-js');
 
 // Supabase Configuration
-const SUPABASE_URL = 'https://lssnmkekjuzrrtsxkyec.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxzc25ta2VranV6cnJ0c3hreWVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI3NzU5NDgsImV4cCI6MjA4ODM1MTk0OH0.h2XhQZ4hjNUBjuivXGGvXch3UVibfLwttTg1X0f27p8';
+const SUPABASE_URL = 'https://alhqcezqxmvdbkslenfi.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsaHFjZXpxeG12ZGJrc2xlbmZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwMzA2NDgsImV4cCI6MjA4ODYwNjY0OH0.q6fr5Sp7cy2kC7NaGvNY0W-Qt3I8A0w56uFbXEzkD64';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
